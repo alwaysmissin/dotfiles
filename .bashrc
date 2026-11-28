@@ -43,7 +43,7 @@ esac
 # uncomment for a colored prompt, if the terminal has the capability; turned
 # off by default to not distract the user: the focus in a terminal window
 # should be on the output of commands, not on the prompt
-force_color_prompt=yes
+#force_color_prompt=yes
 
 if [ -n "$force_color_prompt" ]; then
     if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
@@ -115,5 +115,16 @@ if ! shopt -oq posix; then
     . /etc/bash_completion
   fi
 fi
-export NEMU_HOME=/home/jiunian/Program/ysyx-workbench/nemu
-export AM_HOME=/home/jiunian/Program/ysyx-workbench/abstract-machine
+export PATH="$PATH:/opt/nvim/bin"
+export PATH="$PATH:/opt/zotero/bin"
+alias vim="nvim"
+export PATH="$HOME/.local/bin:$PATH"
+
+# Go toolchain (installed to ~/.local/go, no root needed)
+if [ -x "$HOME/.local/go/bin/go" ]; then
+  case ":$PATH:" in
+    *":$HOME/.local/go/bin:"*) ;;
+    *) export PATH="$HOME/.local/go/bin:$PATH" ;;
+  esac
+fi
+# go end

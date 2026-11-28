@@ -1,9 +1,3 @@
-define c
-    continue
-	refresh
-end
+set disassemble-next-line auto
 
-define n
-    next
-	refresh
-end
+set auto-load safe-path /

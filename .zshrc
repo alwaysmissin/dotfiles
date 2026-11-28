@@ -6,13 +6,10 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 # If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
-
-# Path to your oh-my-zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
+# export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
 # Set name of the theme to load --- if set to "random", it will
-# load a random theme each time oh-my-zsh is loaded, in which case,
+# load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="powerlevel10k/powerlevel10k"
@@ -78,13 +75,15 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(
-    git
-    zsh-autosuggestions
-    zsh-syntax-highlighting
-    z
+	git
+	z
+  extract
+  web-search
+	zsh-autosuggestions
+	zsh-syntax-highlighting
 )
-source $ZSH/oh-my-zsh.sh
 
+source $ZSH/oh-my-zsh.sh
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
@@ -96,48 +95,66 @@ source $ZSH/oh-my-zsh.sh
 # if [[ -n $SSH_CONNECTION ]]; then
 #   export EDITOR='vim'
 # else
-#   export EDITOR='mvim'
+#   export EDITOR='nvim'
 # fi
 
 # Compilation flags
-# export ARCHFLAGS="-arch x86_64"
+# export ARCHFLAGS="-arch $(uname -m)"
 
-# Set personal aliases, overriding those provided by oh-my-zsh libs,
-# plugins, and themes. Aliases can be placed here, though oh-my-zsh
-# users are encouraged to define aliases within the ZSH_CUSTOM folder.
+# Set personal aliases, overriding those provided by Oh My Zsh libs,
+# plugins, and themes. Aliases can be placed here, though Oh My Zsh
+# users are encouraged to define aliases within a top-level file in
+# the $ZSH_CUSTOM folder, with .zsh extension. Examples:
+# - $ZSH_CUSTOM/aliases.zsh
+# - $ZSH_CUSTOM/macos.zsh
 # For a full list of active aliases, run `alias`.
 #
 # Example aliases
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
-export DISPLAY=$(awk '/nameserver / {print $2; exit}' /etc/resolv.conf 2>/dev/null):0
+alias vim="nvim"
+
+# bun completions
+[ -s "/home/kinder/.bun/_bun" ] && source "/home/kinder/.bun/_bun"
+
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-export NEMU_HOME=/home/jiunian/Program/ysyx-workbench/nemu
-export AM_HOME=/home/jiunian/Program/ysyx-workbench/abstract-machine
-export NPC_HOME=/home/jiunian/Program/ysyx-workbench/npc
-export NVBOARD_HOME=/home/jiunian/Program/ysyx-workbench/nvboard
 
-export PATH="$PATH:~/.local/bin/"
-# 配置代理
-host_ip=$(cat /etc/resolv.conf |grep "nameserver" |cut -f 2 -d " ")
-export ALL_PROXY="http://$host_ip:7890"
-export PATH=/usr/local/lib/nodejs/node-v18.17.0-linux-x64/bin:$PATH
+# Yazi shell wrapper - change directory when exiting yazi
+function y() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+	cwd
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
+	rm -f -- "$tmp"
+}
 
-export RISCV_HOME=/opt/riscv
-export PATH=$RISCV_HOME/bin:$PATH
+# === 14键双拼输入法 开发工具链 (统一在 ~/.android-dev) ===
+export JAVA_HOME="$HOME/.android-dev/jdk"
+export ANDROID_HOME="$HOME/.android-dev/sdk"
+export ANDROID_SDK_ROOT="$HOME/.android-dev/sdk"
+export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+export PATH="$ANDROID_HOME/emulator:$PATH"
 
-export PATH=~/.local/share/coursier/bin:$PATH
+# pnpm
+export PNPM_HOME="/home/kinder/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
 
-export PATH=$PATH:~/.local/bin
+# DeepSeek Harness TUI (source build; keeps your current directory as the workspace)
+# TSX_TSCONFIG_PATH is required: tsx locates tsconfig from cwd, and the repo's
+# paths mapping (@deepseek-ai/cordis -> vendor src) only applies when it's found
+alias dst='TSX_TSCONFIG_PATH=$HOME/code/opensource/deepseek-harness/tsconfig.json node --import ~/code/opensource/deepseek-harness/node_modules/tsx/dist/esm/index.mjs ~/code/opensource/deepseek-harness/apps/cli/src/bin.ts --profile dsh-tui'
 
-export JAVA_HOME=/home/jiunian/jdk17
-export PATH=$PATH:$JAVA_HOME/bin
-
-alias vim="nvim"
-alias rv32gcc="riscv64-linux-gnu-gcc -march=rv32g -mabi=ilp32"
-alias rvobjdump="riscv64-linux-gnu-objdump"
-
-eval $(thefuck --alias)
-# You can use whatever you want as an alias, like for Mondays:
-eval $(thefuck --alias FUCK)
+# Go toolchain (installed to ~/.local/go, no root needed)
+if [ -x "$HOME/.local/go/bin/go" ]; then
+  case ":$PATH:" in
+    *":$HOME/.local/go/bin:"*) ;;
+    *) export PATH="$HOME/.local/go/bin:$PATH" ;;
+  esac
+fi
+# go end

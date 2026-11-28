@@ -1,0 +1,24 @@
+onboarding = false
+[ui]
+agent_panel_sort = "spaces"
+[keys]
+prefix = "ctrl+w"
+split_vertical = ["prefix+\\", "alt+\\"]
+split_horizontal = ["prefix+-", "alt+-"]
+zoom = ["prefix+f", "alt+f"]
+# pane 焦点移动：alt+hjkl + alt+方向键
+focus_pane_left = ["alt+h", "alt+left"]
+focus_pane_down = ["alt+j", "alt+down"]
+focus_pane_up = ["alt+k", "alt+up"]
+focus_pane_right = ["alt+l", "alt+right"]
+# workspace / tab 切换：方向键 + hjkl 双绑定
+previous_workspace = ["prefix+up", "prefix+k"]
+next_workspace = ["prefix+down", "prefix+j"]
+previous_tab = ["prefix+left", "prefix+h"]
+next_tab = ["prefix+right", "prefix+l"]
+
+[ui.sidebar.agents]
+rows = [
+  ["state_icon", "machine", "workspace", "tab"],
+  ["agent", { token = "terminal_title_stripped", rules = [{ equals = "Claude Code", hide = true }] }],
+]

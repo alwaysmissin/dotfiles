@@ -1,0 +1,302 @@
+{
+    "leetcode.endpoint": "leetcode-cn",
+    "leetcode.workspaceFolder": "E:\\coding\\LeetCode\\Code\\leetcode",
+    "code-runner.saveAllFilesBeforeRun": true,
+    "editor.suggestSelection": "first",
+    "search.useIgnoreFiles": false,
+    "editor.autoIndent": "full",
+    "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
+    "c-cpp-compile-run.c-compiler": "D:\\Environment\\gcc\\bin\\gcc.exe",
+    "c-cpp-compile-run.cpp-compiler": "D:\\Environment\\gcc\\bin\\g++.exe",
+    "files.exclude": {
+        "**/.classpath": true,
+        "**/.project": true,
+        "**/.settings": true,
+        "**/.factorypath": true
+    },
+    "explorer.confirmDelete": false,
+    "editor.fontFamily": "'Maple Mono NF CN', 'CaskaydiaMono Nerd Font', 'RobotoMono Nerd Font Mono', Consolas, 'Courier New', monospace",
+    "editor.fontLigatures": "'calt', 'cv01', 'ss07', 'ss08', 'ss09', 'ss10', 'ss11', 'zero'",
+    "search.useGlobalIgnoreFiles": true,
+    "code-runner.runInTerminal": true,
+    "editor.unicodeHighlight.nonBasicASCII": false,
+    "[python]": {
+        "editor.formatOnType": true
+    },
+    "[cpp]": {
+        "editor.quickSuggestions": {
+            "comments": "on",
+            "strings": "on",
+            "other": "on"
+        }
+    },
+    "[c]": {
+        "editor.quickSuggestions": {
+            "comments": "on",
+            "strings": "on",
+            "other": "on"
+        },
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    },
+    "ime-and-cursor.cursorStyle.enable": false,
+    "ime-and-cursor.cursorColor.enable": true,
+    "ime-and-cursor.useWithVim": true,
+    // -----vim-----
+    // vim leader
+    "vim.leader": "<space>",
+    // 取消一些按键的映射
+    "vim.handleKeys": {
+        "<C-a>": false,
+        "<C-f>": false,
+        "<C-n>": false,
+        "<C-p>": false,
+        "<C-c>": false,
+        "<C-i>": false,
+    },
+    // 设置相对行号
+    "vim.easymotion": true,
+    "vim.useSystemClipboard": true,
+    "vim.hlsearch": true,
+    // 普通模式下的非递归按键绑定
+    "vim.normalModeKeyBindingsNonRecursive": [
+        {
+            "before": ["H"],
+            "after" : ["^"]
+        },
+        {
+            "before": ["L"],
+            "after" : ["$"]
+        },
+        {
+            "before": ["K"],
+            "after" : ["g", "t"]
+        },
+        {
+            "before": ["J"],
+            "after" : ["g", "T"]
+        },
+        {
+            "before": ["f"],
+            "after" : ["<leader>", "<leader>", "s"]
+        },
+                {
+            "before": ["g", "D"],
+            "commands": [
+                "workbench.action.splitEditorToRightGroup",
+                "editor.action.goToDeclaration"
+            ]
+        },
+        {
+            "before": ["g", "i"],
+            "commands": [
+                "editor.action.goToImplementation"
+            ]
+        },
+        {
+            "before": ["g", "I"],
+            "commands": [
+                "workbench.action.splitEditorToRightGroup",
+                "editor.action.goToImplementation"
+            ]
+        },
+        {
+            "before": ["g", "r"],
+            "commands": [
+                "editor.action.goToReferences"
+            ]
+        },
+        {
+            "before": ["g", "R"],
+            "commands": [
+                "workbench.action.splitEditorToRightGroup",
+                "editor.action.goToReferences"
+            ]
+        },
+    ],
+    // 插入模式下的非递归按键绑定
+    "vim.insertModeKeyBindings": [
+
+    ],
+    // 命令模式下的非递归按键绑定
+    "vim.commandLineModeKeyBindingsNonRecursive": [
+
+    ],
+    // 可视模式下的非递归按键绑定
+    "vim.visualModeKeyBindingsNonRecursive": [
+        {
+            "before": ["H"],
+            "after" : ["^"]
+        },
+        {
+            "before": ["L"],
+            "after" : ["$"]
+        },
+        {
+            "before": [
+                "p",
+            ],
+            "after": [
+                "p",
+                "g",
+                "v",
+                "y"
+            ]
+        },
+        {
+            "before": [
+                "<",
+            ],
+            "after": [
+                "<",
+                "g",
+                "v"
+            ]
+        },
+        {
+            "before": [
+                ">",
+            ],
+            "after": [
+                ">",
+                "g",
+                "v"
+            ]
+        },
+    ],
+    "vim.operatorPendingModeKeyBindings": [
+        {
+            "before": ["H"],
+            "after" : ["^"]
+        },
+        {
+            "before": ["L"],
+            "after" : ["$"]
+        }
+
+    ],
+    "workbench.colorCustomizations": {
+        "editorCursor.foreground": "#FF0000",
+        "terminalCursor.foreground": "#FF0000",
+        "editor.lineHighlightBackground": "#1073cf2d",
+        "editor.lineHighlightBorder": "#9fced11f"
+    },
+    "editor.wordWrap": "off",
+    "diffEditor.wordWrap": "off",
+    "editor.guides.indentation": false,
+    "editor.guides.bracketPairs": true,
+    "files.watcherExclude": {
+        "**/.bloop": true,
+        "**/.metals": true,
+        "**/.ammonite": true
+    },
+    "github.copilot.enable": {
+        "*": false,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false,
+        "c": false,
+        "go": false,
+        "verilog": true,
+        "cpp": false,
+        "scala": false
+    },
+    "verilog.linting.linter": "verilator",
+    "verilog-formatter.istyle.path": "D:\\SoftWare\\iStyle\\iStyle.exe",
+    "[verilog]": {
+        "editor.defaultFormatter": "IsaacT.verilog-formatter"
+    },
+    "verilog-formatter.istyle.style": "K&R",
+    "codesnap.containerPadding": "0",
+    "codesnap.shutterAction": "copy",
+    "terminal.integrated.fontFamily": "'Maple Mono NF CN', 'RobotoMono Nerd Font'",
+    "terminal.integrated.fontLigatures.enabled": true,
+    "workbench.editor.splitInGroupLayout": "vertical",
+    "workbench.editorAssociations": {
+        "*.copilotmd": "vscode.markdown.preview.editor",
+        "{hexdiff}:/**/*.*": "hexEditor.hexedit",
+        "{git,gitlens}:/**/*.{md,csv}": "default",
+        "*.o": "default"
+    },
+    "markdown.preview.fontFamily": "Roboto Mono, LXGW WenKai Mono, -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif",
+    "markdown.preview.fontSize": 16,
+    "leetcode.nodePath": "D:\\Environment\\nodejs\\node.exe",
+    "leetcode.hint.configWebviewMarkdown": false,
+    "leetcode.filePath": {
+        "default": {
+            "folder": "",
+            "filename": "${id}.${kebab-case-name}.${ext}"
+        }
+    },
+    "go.toolsGopath": "E:\\Environment\\Go\\toolsGopath",
+    "editor.cursorSmoothCaretAnimation": "on",
+    "workbench.list.smoothScrolling": true,
+    "terminal.integrated.smoothScrolling": true,
+    "remote.autoForwardPortsSource": "hybrid",
+    "window.title": "${dirty}${rootName}${separator}${activeEditorShort}${separator}${profileName}${separator}${appName}",
+    "github.copilot.editor.enableAutoCompletions": true,
+    "digital-ide.welcome.show": false,
+    "redhat.telemetry.enabled": true,
+    "digital-ide.dont-show-again.propose.issue": true,
+    "verilog.ctags.path": "\"D:\\Environment\\ctags\\ctags.exe\"",
+    "verilog.linting.verilator.useWSL": true,
+    "vscode-pets.petColor": "black",
+    "vscode-pets.petSize": "small",
+    "vscode-pets.throwBallWithMouse": true,
+    "makefile.configureOnOpen": true,
+    "leetcode.hint.commandShortcut": false,
+    "leetcode.defaultLanguage": "cpp",
+    "leetcode.hint.commentDescription": false,
+    "remote.SSH.useLocalServer": true,
+    "remote.SSH.defaultForwardedPorts": [],
+    "EnglishChineseDictionary.enableHover": true,
+    "gitlens.gitCommands.skipConfirmations": [
+        "fetch:command"
+    ],
+    "editor.tabSize": 2,
+    "cmake.pinnedCommands": [
+        "workbench.action.tasks.configureTaskRunner",
+        "workbench.action.tasks.runTask"
+    ],
+    "clangd.detectExtensionConflicts": false,
+    "editor.multiCursorLimit": 20000,
+    "editor.fontSize": 16,
+    "workbench.navigationControl.enabled": false,
+    "workbench.layoutControl.enabled": false,
+    "window.menuBarVisibility": "compact",
+    "debug.onTaskErrors": "debugAnyway",
+    "errorLens.enabledDiagnosticLevels": [
+        "error",
+        "info",
+        "warning",
+        "hint"
+    ],
+    "digital-ide.prj.vivado.install.path": "E:/SoftWare/IDE/Vivado/Vivado/2023.2/bin",
+    "marscode.codeCompletionPro": {},
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "codesnap.showWindowControls": false,
+    "codesnap.roundedCorners": false,
+    "workbench.colorTheme": "GitHub Dark",
+    "C_Cpp.commentContinuationPatterns": [
+        "/**"
+    ],
+    "trae.enableCodelens": {
+        "enableInlineDocumentation": false,
+        "enableInlineUnitTest": false,
+        "enableInlineExplain": false,
+        "enableExploreIde": false
+    },
+    "trae.tab.cue": false,
+    "trae.tab.enableRename": false,
+    "trae.tab.enableAutoImport": false,
+    "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+    "claudeCode.preferredLocation": "panel",
+    "python.defaultInterpreterPath": "/bin/python3",
+    "keyboard.dispatch": "keyCode",
+    "chat.viewSessions.orientation": "stacked",
+    "vscode-office.openOutline": false,
+    "vim.foldfix": true,
+    "diffEditor.maxComputationTime": 0,
+    "editor.largeFileOptimizations": false,
+    "explorer.confirmDragAndDrop": false,
+    // -----vim-----
+}

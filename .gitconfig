@@ -1,17 +1,7 @@
 [user]
 	name = jiunian
 	email = jiunianwa@outlook.com
-[core]
-	editor = vim
-[color]
-	ui = true
-[alias]
-	graph = log --all --graph --decorate --oneline
-[url "https://"]
-    insteadOf = git://
 [http]
-    sslVerify = false
-[url "git@github.com:"]
-    insteadOf = git://github.com/
-[url "https://github.com/"]
-    insteadOf = git://github.com/
+	proxy = http://127.0.0.1:7897
+[https]
+	proxy = http://127.0.0.1:7897
