@@ -12,7 +12,7 @@ declare -A group_files=(
     [ghostty]=$'.config/ghostty/config.ghostty\n.config/ghostty/themes/dankcolors'
     [zellij]=.config/zellij/config.kdl
     [herdr]=.config/herdr/config.toml
-    [nvim]=$'.config/nvim/.gitignore\n.config/nvim/.neoconf.json\n.config/nvim/LICENSE\n.config/nvim/README.md\n.config/nvim/init.lua\n.config/nvim/lazy-lock.json\n.config/nvim/lazyvim.json\n.config/nvim/stylua.toml\n.config/nvim/lua/config/autocmds.lua\n.config/nvim/lua/config/keymaps.lua\n.config/nvim/lua/config/lazy.lua\n.config/nvim/lua/config/options.lua\n.config/nvim/lua/plugins/example.lua'
+    [nvim]=$'.config/nvim/.gitignore\n.config/nvim/.neoconf.json\n.config/nvim/LICENSE\n.config/nvim/README.md\n.config/nvim/init.lua\n.config/nvim/lazy-lock.json\n.config/nvim/lazyvim.json\n.config/nvim/stylua.toml\n.config/nvim/lua/config/autocmds.lua\n.config/nvim/lua/config/keymaps.lua\n.config/nvim/lua/config/lazy.lua\n.config/nvim/lua/config/options.lua\n.config/nvim/lua/plugins/example.lua\n.config/nvim/lua/plugins/vscode-vim.lua'
     [vscode]=$'.config/Code/User/settings.json\n.config/Code/User/keybindings.json'
     [zed]=.config/zed/settings.json
 )
