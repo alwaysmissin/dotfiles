@@ -83,7 +83,8 @@ plugins=(
 	zsh-syntax-highlighting
 )
 
-source $ZSH/oh-my-zsh.sh
+export ZSH="${ZSH:-$HOME/.oh-my-zsh}"
+source "$ZSH/oh-my-zsh.sh"
 # User configuration
 
 # export MANPATH="/usr/local/man:$MANPATH"
@@ -115,7 +116,7 @@ source $ZSH/oh-my-zsh.sh
 alias vim="nvim"
 
 # bun completions
-[ -s "/home/kinder/.bun/_bun" ] && source "/home/kinder/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
@@ -123,7 +124,7 @@ alias vim="nvim"
 # Yazi shell wrapper - change directory when exiting yazi
 function y() {
 	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
-	cwd
+	local cwd
 	command yazi "$@" --cwd-file="$tmp"
 	IFS= read -r -d '' cwd < "$tmp"
 	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd"
@@ -131,14 +132,16 @@ function y() {
 }
 
 # === 14键双拼输入法 开发工具链 (统一在 ~/.android-dev) ===
-export JAVA_HOME="$HOME/.android-dev/jdk"
-export ANDROID_HOME="$HOME/.android-dev/sdk"
-export ANDROID_SDK_ROOT="$HOME/.android-dev/sdk"
-export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
-export PATH="$ANDROID_HOME/emulator:$PATH"
+if [[ -x "$HOME/.android-dev/jdk/bin/java" ]]; then
+    export JAVA_HOME="$HOME/.android-dev/jdk"
+    export ANDROID_HOME="$HOME/.android-dev/sdk"
+    export ANDROID_SDK_ROOT="$HOME/.android-dev/sdk"
+    export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+    export PATH="$ANDROID_HOME/emulator:$PATH"
+fi
 
 # pnpm
-export PNPM_HOME="/home/kinder/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
@@ -158,3 +161,66 @@ if [ -x "$HOME/.local/go/bin/go" ]; then
   esac
 fi
 # go end
+
+export DISPLAY=:0
+export NEMU_HOME=/home/jiunian/Program/ysyx-workbench/nemu
+export AM_HOME=/home/jiunian/Program/ysyx-workbench/abstract-machine
+export NPC_HOME=/home/jiunian/Program/ysyx-workbench/npc
+export NVBOARD_HOME=/home/jiunian/Program/ysyx-workbench/nvboard
+export YSYX_HOME=/home/jiunian/Program/ysyx-workbench
+export NAVY_HOME=/home/jiunian/Program/ysyx-workbench/navy-apps
+export FPGA_HOME=/home/jiunian/Program/fpga
+export FPGA_NPC_HOME=/home/jiunian/Program/fpga/npc
+
+export PATH=/usr/local/lib/nodejs/node-v18.17.0-linux-x64/bin:$PATH
+
+export RISCV=/opt/riscv64
+export PATH=$RISCV/bin:$PATH
+
+export PATH=~/.local/share/coursier/bin:$PATH
+case ":$PATH:" in
+    *":$HOME/.local/bin:"*) ;;
+    *) export PATH="$PATH:$HOME/.local/bin" ;;
+esac
+
+if [[ ! -x "$HOME/.android-dev/jdk/bin/java" && -x "$HOME/jdk17/bin/java" ]]; then
+    export JAVA_HOME="$HOME/jdk17"
+    export PATH="$PATH:$JAVA_HOME/bin"
+fi
+
+# vscode
+export PATH="$PATH:/mnt/e/SoftWare/IDE/Microsoft VS Code/bin"
+
+# Windows PowerShell only (for WSL clipboard interop)
+export PATH="$PATH:/mnt/c/Windows/System32/WindowsPowerShell/v1.0"
+
+# oss cad suit
+export PATH="$PATH:/home/jiunian/oss-cad-suite/bin"
+
+# preload AddressSanitizer with LD_PRELOAD
+# export LD_PRELOAD=/usr/lib/gcc/x86_64-linux-gnu/11/libasan.so
+
+alias rv32gcc="riscv64-linux-gnu-gcc -march=rv32g -mabi=ilp32"
+alias rvobjdump="riscv64-linux-gnu-objdump"
+
+eval $(thefuck --alias)
+# You can use whatever you want as an alias, like for Mondays:
+eval $(thefuck --alias FUCK)
+
+# >>> conda initialize >>>
+# !! Contents within this block are managed by 'conda init' !!
+__conda_setup="$('/home/jiunian/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+if [ $? -eq 0 ]; then
+    eval "$__conda_setup"
+else
+    if [ -f "/home/jiunian/miniconda3/etc/profile.d/conda.sh" ]; then
+        . "/home/jiunian/miniconda3/etc/profile.d/conda.sh"
+    else
+        export PATH="/home/jiunian/miniconda3/bin:$PATH"
+    fi
+fi
+unset __conda_setup
+# <<< conda initialize <<<
+export PATH=/opt/riscv/bin:$PATH
+# Do not add Miniconda libraries globally: doing so makes system programs such
+# as /usr/bin/curl load incompatible Conda versions of libcurl/OpenSSL.

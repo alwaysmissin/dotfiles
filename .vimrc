@@ -63,6 +63,8 @@ Plug 'mg979/vim-xtabline'
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'RRethy/vim-illuminate'
 Plug 'jiangmiao/auto-pairs'
+Plug 'nvim-tree/nvim-web-devicons' " optional
+Plug 'nvim-tree/nvim-tree.lua'
 call plug#end()
 
 " coc
@@ -75,6 +77,10 @@ inoremap <expr><S-TAB> coc#pum#visible() ? "\<C-p>" : "\<C-h>"
 inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm()
                               \: "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
 
+function! CheckBackspace() abort
+  let col = col('.') - 1
+  return !col || getline('.')[col - 1] =~# '\s'
+endfunction
 " Use `[g` and `]g` to navigate diagnostics
 " Use `:CocDiagnostics` to get all diagnostics of current buffer in location list
 nmap <silent> - <Plug>(coc-diagnostic-prev)
@@ -160,6 +166,7 @@ let g:ctrlp_map = '<c-p>'
 let g:ctrlp_cmd = 'CtrlP'
 " 与系统共享剪切板
 let mapleader = " "
+set clipboard=unnamed
 map <LEADER>p "+p
 map <LEADER>y "+y
 

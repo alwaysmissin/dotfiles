@@ -1,0 +1,36 @@
+fill_waveform 1
+# 填充
+highlight_wavewindow 1
+# 高亮
+color_grid 636363
+# 背景线条颜色
+enable_horiz_grid 0
+# 水平网格
+fontname_signals Cascadia Mono 14
+# 信号字体
+fontname_waves RobotoMono Medium 14
+# 波形字体
+hier_max_level 2
+# 最高显示层级
+splash_disable 1
+# 启动图
+use_fat_lines 1
+use_big_fonts 1
+disable_mouseover 0
+# pop up bubble
+
+# 快捷键
+accel "/Markers/Drop Named Marker" x
+#新建maker
+accel "/Markers/Collect Named Marker" z
+#删除maker
+accel "/Markers/Collect All Named Markers" c
+#删除所有maker
+accel "/Search/Open Scope" v
+#打开当前层级的信号
+accel "/Edit/Insert Blank" b
+#插入空白
+accel "/Search/Pattern Search 1" <Control>F
+#快速搜索
+accel "/Edit/Delete" d
+#删除信号
